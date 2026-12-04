@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertVerify proofs: the independent copy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.1rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CertVerify proofs: the independent copy</h1>
+  <p>This site keeps an independent, encrypted copy of the public proof of every document registered with CertVerify. It is updated once a day, so documents stay checkable even if CertVerify, the company, disappears.</p>
+
+  <h2>Who can read it</h2>
+  <p>Each proof is stored under a name derived from the document's fingerprint (its SHA-256) and encrypted with a key derived from the same fingerprint. Its file can only be found and read with the document it belongs to, or with that document's fingerprint. To anyone else, the files are a heap of unreadable data: they reveal no names, titles or codes.</p>
+
+  <h2>How to check a document</h2>
+  <p>Open the proof checker and choose the document's PDF. The checker asks CertVerify first and, when CertVerify gives no valid proof, looks for the document's copy here. Every proof is checked against CertVerify's published keys and the Bitcoin blockchain, so a forged or changed copy fails.</p>
+  <p>The proof checker: <a href="https://certverify-archive.github.io/checker/">certverify-archive.github.io/checker</a></p>
+
+  <h2>Good to know</h2>
+  <p>A copy shows what was true when it was made. A withdrawal or other change made after the last copy is not in it; the checker says the date of the copy it used.</p>
+  <p>The format of the files, and how they are copied, are described in the README of this repository. The data is in the public domain (CC0 1.0); the code and texts are under the MIT licence.</p>
+</main>
+</body>
+</html>

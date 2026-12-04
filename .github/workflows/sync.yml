@@ -1,0 +1,55 @@
+# The daily copy: fetches CertVerify's new encrypted proof files (sync.mjs), commits them, and
+# publishes the repository on GitHub Pages. Also runs by hand, and on every push to main, so updates
+# of the scripts are synced and published at once (the workflow's own pushes start nothing).
+name: Sync
+
+on:
+  schedule:
+    # 07:41 UTC: over an hour after the day's log summary and its files are made (about 06:00 UTC at the latest).
+    - cron: '41 7 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: sync
+        run: node sync.mjs
+      # Runs after a failed sync too, so the pages already fetched are kept.
+      - if: always()
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -A
+            git commit -m "Daily copy $(date -u +%Y-%m-%d)"
+            git push
+          fi
+      # Deployed here: a push made with the workflow's own token does not start other workflows.
+      - if: always()
+        uses: actions/configure-pages@v5
+      - if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - if: always()
+        id: deployment
+        uses: actions/deploy-pages@v4
