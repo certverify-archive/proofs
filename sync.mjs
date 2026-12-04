@@ -1,4 +1,4 @@
-// The daily copy of CertVerify's independent copy of every document's proof (Node 20, no
+// The daily copy of CertVerify's independent copy of every document's proof (Node 20 or later, no
 // dependencies). Run from the root of the proofs repository: `node sync.mjs`.
 //
 // It reads the already-encrypted files from CertVerify's public route /api/log/mirror, page after

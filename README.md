@@ -20,7 +20,7 @@ copy here.
 | `r/` | the encrypted proofs, one file per registered fingerprint | the daily copy |
 | `state.json` | where the daily copy goes on from (`after`) | the daily copy |
 | `last-sync.json` | the result of the last complete run of the daily copy | the daily copy |
-| `sync.mjs` | the daily copy's script (Node 20, no dependencies) | copied from CertVerify's repository |
+| `sync.mjs` | the daily copy's script (Node 20 or later, no dependencies) | copied from CertVerify's repository |
 | `.github/workflows/sync.yml` | the workflow that runs it, commits, and publishes on GitHub Pages | copied from CertVerify's repository |
 | `index.html`, `README.md`, `LICENSE` | this site's page, this text, the licences | copied from CertVerify's repository |
 
@@ -52,7 +52,7 @@ The file is `r/<first two characters of name>/<name>.json` and holds exactly:
   `/api/log/receipt?hash=<fHex>` returns for that fingerprint (format `certverify-proof/1`). When
   the same file was registered more than once, it is the earliest registration's receipt.
 
-To read a copy by hand, for a file `document.pdf`, with Node 20:
+To read a copy by hand, for a file `document.pdf`, with Node 20 or later:
 
 ```js
 import crypto from 'node:crypto';
