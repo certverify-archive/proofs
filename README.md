@@ -8,10 +8,10 @@ https://certverify-archive.github.io/checker/ finds a document's proof here from
 
 Each proof is stored under a name derived from the document's fingerprint and encrypted with a key
 derived from the same fingerprint, so only someone holding the document (or its fingerprint) can
-find and read its proof. Anyone else sees a heap of opaque files. A proof holds no names or titles,
-only the document's code, fingerprints, dates, expiry and withdrawal entries, and the cryptographic
-proofs; and a proof receipt, which already names the fingerprint, reveals nothing more than its own
-copy here.
+find and read its proof. Anyone else sees a heap of opaque files. A proof holds no people's names
+or titles, only the document's code, fingerprints, dates, expiry and withdrawal entries, the
+issuer's verified domain when there is one, and the cryptographic proofs; and a proof receipt, which
+already names the fingerprint, reveals nothing more than its own copy here.
 
 ## What is in this repository
 
