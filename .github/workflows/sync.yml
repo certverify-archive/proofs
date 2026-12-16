@@ -23,18 +23,18 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      uploaded: ${{ steps.upload.outcome }}
     steps:
-      - uses: actions/checkout@v4
+      - id: checkout
+        uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - id: sync
         run: node sync.mjs
-      # Runs after a failed sync too, so the pages already fetched are kept.
-      - if: always()
+      # Runs after a failed sync too, so the pages already fetched are kept; never without a checkout.
+      - if: always() && steps.checkout.outcome == 'success'
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name 'github-actions[bot]'
@@ -43,13 +43,24 @@ jobs:
             git commit -m "Daily copy $(date -u +%Y-%m-%d)"
             git push
           fi
-      # Deployed here: a push made with the workflow's own token does not start other workflows.
-      - if: always()
+      # Published here: a push made with the workflow's own token does not start other workflows.
+      - if: always() && steps.checkout.outcome == 'success'
         uses: actions/configure-pages@v5
-      - if: always()
+      - if: always() && steps.checkout.outcome == 'success'
+        id: upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - if: always()
-        id: deployment
+
+  # Deployed in its own job, once the upload job has finished, as in GitHub's own Pages workflows.
+  # Deploying in the same job, right after the upload, sometimes found no artifact (2026-12-04 and 2026-12-05).
+  deploy:
+    needs: sync
+    if: always() && needs.sync.outputs.uploaded == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
         uses: actions/deploy-pages@v4
